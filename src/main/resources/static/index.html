@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Speech to Text</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <h1>Speech to Text</h1>
+    <span class="tag">Hindi + English</span>
+</header>
+
+<main>
+    <section class="card" id="recorder">
+        <h2>Live transcription</h2>
+
+        <div class="row">
+            <label for="lang">Language</label>
+            <select id="lang">
+                <option value="auto">Auto (Hindi + English mix)</option>
+                <option value="hi">Hindi</option>
+                <option value="en">English</option>
+                <option value="mr">Marathi</option>
+            </select>
+
+            <button id="startBtn" class="btn primary">Start recording</button>
+            <button id="stopBtn" class="btn danger" disabled>Stop</button>
+            <span id="status" class="status">Idle</span>
+        </div>
+
+        <textarea id="live" rows="6" placeholder="Your words will appear here while you speak..."></textarea>
+
+        <div class="row">
+            <input id="saveTitle" type="text" maxlength="150" placeholder="Title (optional)">
+            <button id="saveBtn" class="btn">Save to history</button>
+            <button id="clearBtn" class="btn ghost">Clear</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="row between">
+            <h2>History</h2>
+            <div class="row">
+                <input id="search" type="search" placeholder="Search title or text">
+                <button id="newBtn" class="btn">+ New</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Transcript</th>
+                    <th>Lang</th>
+                    <th>Created</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+
+        <div class="row between pager">
+            <span id="pageInfo"></span>
+            <div>
+                <button id="prevBtn" class="btn ghost">Prev</button>
+                <button id="nextBtn" class="btn ghost">Next</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<dialog id="editor">
+    <form method="dialog" id="editForm">
+        <h3 id="editorTitle">Edit transcription</h3>
+        <label>Title
+            <input id="fTitle" type="text" maxlength="150" required>
+        </label>
+        <label>Language
+            <select id="fLang">
+                <option value="auto">auto</option>
+                <option value="hi">hi</option>
+                <option value="en">en</option>
+                <option value="mr">mr</option>
+            </select>
+        </label>
+        <label>Transcript
+            <textarea id="fContent" rows="8" required></textarea>
+        </label>
+        <p id="formError" class="error"></p>
+        <div class="row end">
+            <button type="button" id="cancelBtn" class="btn ghost">Cancel</button>
+            <button type="submit" class="btn primary">Save</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

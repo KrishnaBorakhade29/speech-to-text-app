@@ -1,0 +1,24 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: speech-to-text-app
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/speechdb}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+speech:
+  # whisper (self hosted, open source) or gemini
+  engine: ${SPEECH_ENGINE:whisper}
+  whisper:
+    url: ${WHISPER_URL:http://localhost:8000}
+    model: ${WHISPER_MODEL:Systran/faster-whisper-small}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-2.5-flash}
